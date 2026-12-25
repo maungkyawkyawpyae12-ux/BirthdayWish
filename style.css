@@ -45,7 +45,6 @@ body {
 
 .age-number {
     position: relative;
-
     height: 170px;
 
     display: flex;
@@ -78,13 +77,24 @@ body {
     filter: drop-shadow(3px 5px 3px #9c6935);
 }
 
+/* Initial Age */
+
 .old-age {
-    animation: oldAge 2s forwards;
+    transform: translateY(0);
+    opacity: 1;
 }
+
+/* New Age */
 
 .new-age {
     transform: translateY(200px);
     opacity: 0;
+}
+
+/* Start Age Animation After Button Click */
+
+.age-wrapper.changed .old-age {
+    animation: oldAge 1.5s forwards;
 }
 
 .age-wrapper.changed .new-age {
@@ -142,10 +152,14 @@ body {
 
 .message {
     margin-top: 35px;
-
     opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.5s ease;
+}
 
-    animation: showMessage 1.5s ease 3s forwards;
+.message.show {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .message h1 {
@@ -160,13 +174,13 @@ body {
     letter-spacing: 3px;
 }
 
+/* Surprise Button */
+
 button {
     margin-top: 30px;
-
     padding: 14px 30px;
 
     border: 1px solid #bd8a4b;
-
     border-radius: 30px;
 
     background: linear-gradient(
@@ -177,25 +191,15 @@ button {
     );
 
     color: #603b17;
-
     font-size: 15px;
 
     cursor: pointer;
-
     transition: 0.4s;
 }
 
 button:hover {
     transform: scale(1.08);
     box-shadow: 0 5px 25px #b8865080;
-}
-
-@keyframes showMessage {
-
-    to {
-        opacity: 1;
-    }
-
 }
 
 /* Birthday Card */
@@ -211,7 +215,6 @@ button:hover {
     background: #fffaf0;
 
     border: 2px solid #d9ae72;
-
     border-radius: 15px;
 
     box-shadow: 0 15px 40px #70451c40;
@@ -284,7 +287,7 @@ button:hover {
 
 }
 
-/* Mobile */
+/* Mobile Responsive */
 
 @media(max-width: 480px) {
 

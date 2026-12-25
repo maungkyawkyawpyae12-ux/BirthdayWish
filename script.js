@@ -1,12 +1,4 @@
-// Age Transition
 
-const ageWrapper = document.querySelector(".age-wrapper");
-
-setTimeout(() => {
-
-    ageWrapper.classList.add("changed");
-
-}, 1800);
 
 
 // Sparkles Animation
@@ -39,14 +31,42 @@ setInterval(createSparkle, 150);
 
 // Open Birthday Card
 
-const wishButton = document.getElementById("wishButton");
+// Open Birthday Surprise
 
+const wishButton = document.getElementById("wishButton");
+const music = document.getElementById("birthdayMusic");
+
+const ageWrapper = document.querySelector(".age-wrapper");
+const message = document.querySelector(".message");
 const birthdayCard = document.getElementById("birthdayCard");
 
-wishButton.addEventListener("click", () => {
+let started = false;
 
-    birthdayCard.style.display = "block";
+music.volume = 0.4;
 
+wishButton.addEventListener("click", async () => {
+
+    if (started) return;
+
+    started = true;
+
+    // 1. Start Background Music
+    try {
+        await music.play();
+    } catch (error) {
+        console.log("Music Error:", error);
+    }
+
+    // 2. Start Age Animation
+    ageWrapper.classList.add("changed");
+
+    // 3. Show Birthday Message
+    message.classList.add("show");
+
+    // 4. Hide Surprise Button
     wishButton.style.display = "none";
+
+    // 5. Show Birthday Card
+    birthdayCard.style.display = "block";
 
 });
